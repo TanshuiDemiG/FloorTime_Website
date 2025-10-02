@@ -1,0 +1,158 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+/* 基础布局与样式，使其看起来现代简洁 */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #ffffffcc;
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid #eee;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.nav .logo {
+  font-weight: 700;
+  color: #0d3b66;
+}
+
+.nav .links a {
+  margin-left: 16px;
+  color: #0d3b66;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.hero {
+  padding: 60px 20px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #f8fafc, #eef2f7);
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 36px;
+}
+
+.hero p { margin: 0; }
+
+.site-footer {
+  margin-top: 40px;
+  padding: 24px 20px;
+  border-top: 1px solid #eee;
+  color: #666;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #0d3b66;
+  color: #fff;
+}
+.btn:hover { opacity: .9; }
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+.section { padding: 40px 0; }
+.section-title { margin: 0 0 16px; font-size: 24px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+.card { display: block; border: 1px solid #eee; border-radius: 12px; overflow: hidden; background: #fff; }
+.card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-1px); }
+.card-media { height: 140px; background: linear-gradient(135deg, #e8edf3, #f8fafc); }
+.card-body { padding: 14px; }
+.card-title { margin: 0 0 8px; font-size: 18px; color: #0d3b66; }
+.card-text { margin: 0; color: #555; }
+.section-title-wrap { text-align: center; margin-bottom: 16px; }
+.section-subtitle { margin: 6px 0 0; color: #666; }
+
+.brand-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: center; }
+.brand-strip img { width: 100%; max-width: 140px; justify-self: center; }
+@media (max-width: 600px) { .brand-strip { grid-template-columns: repeat(2, 1fr); } }
+
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.service-card { border: 1px solid #eee; border-radius: 12px; padding: 16px; background: #fff; }
+.service-title { margin: 0 0 8px; font-weight: 600; color: #0d3b66; }
+.service-text { margin: 0; color: #555; }
+@media (max-width: 900px) { .services { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .services { grid-template-columns: 1fr; } }
+
+.cta { margin-top: 24px; padding: 24px; border-radius: 12px; background: linear-gradient(120deg, #eef2f7, #f8fafc); text-align: center; }
+.cta-title { margin: 0 0 8px; font-size: 22px; }
+
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-title { margin: 0 0 8px; font-weight: 600; }
+.footer-links a { display: block; color: #0d3b66; margin: 6px 0; }
+.footer-icons { display: flex; gap: 10px; align-items: center; }
+.footer-icons img { width: 20px; height: 20px; }
