@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22.12.x'
           cache: 'npm'
           cache-dependency-path: |
             RE_TopDeck/package-lock.json
@@ -32,7 +32,7 @@ jobs:
 
       - name: Install dependencies (frontend)
         working-directory: RE_TopDeck
-        run: npm ci --prefer-offline --no-audit
+        run: npm install --no-audit
 
       - name: Build website
         working-directory: RE_TopDeck

@@ -105,10 +105,10 @@ function main() {
   ensureDir(PUBLIC_DIR)
   const ok = copyResource()
   if (!ok) {
-    console.warn('Skip copyResource: RESOURCE missing')
-  } else {
-    console.log('Copied RESOURCE -> public/files')
+    console.warn('RESOURCE missing, skip static generation. Keep existing public/api/* and public/files/* intact.')
+    return
   }
+  console.log('Copied RESOURCE -> public/files')
   generateProducts()
   console.log('Wrote public/api/products.json')
   generateDocs()
