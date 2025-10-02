@@ -36,9 +36,9 @@ export default function Home() {
       <section className="section">
         <SectionTitle title="Trusted by brands" subtitle="Showcasing some of our partners" />
         <div className="brand-strip">
-          <img src="/brands/brand1.svg" alt="Brand A" />
-          <img src="/brands/brand2.svg" alt="Brand B" />
-          <img src="/brands/brand3.svg" alt="Brand C" />
+          <img src="brands/brand1.svg" alt="Brand A" />
+          <img src="brands/brand2.svg" alt="Brand B" />
+          <img src="brands/brand3.svg" alt="Brand C" />
         </div>
       </section>
 
