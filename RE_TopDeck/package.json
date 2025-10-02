@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate:static": "node scripts/generate_static.cjs",
+    "prebuild": "node scripts/generate_static.cjs"
   },
   "dependencies": {
     "react": "^19.1.1",

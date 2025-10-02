@@ -1,25 +1,57 @@
-const products = Array.from({ length: 6 }).map((_, i) => ({
-  id: i + 1,
-  name: `Laminate Product ${i + 1}`,
-  desc: 'Short description for laminate floor product.',
-  image: '/products/placeholder.svg',
-}))
+import { useEffect, useState } from 'react'
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')
+}
+
+function extractGroupNameFromRel(rel, categoryRootName) {
+  if (!rel) return null
+  const pattern = new RegExp(`${escapeRegExp(categoryRootName)}[\\\\/](.+?)[\\\\/]`)
+  const match = rel.match(pattern)
+  return match ? match[1] : null
+}
+
+function groupBySeries(list, categoryRootName) {
+  const map = new Map()
+  for (const p of list) {
+    const rel = p.sourceRel || p.sourcePath || ''
+    const g = extractGroupNameFromRel(rel, categoryRootName) || 'General'
+    if (!map.has(g)) map.set(g, [])
+    map.get(g).push(p)
+  }
+  return Array.from(map.entries()).map(([name, items]) => ({ name, items }))
+}
 
 export default function Laminate() {
+  const [groups, setGroups] = useState([])
+  useEffect(() => {
+    const isProd = import.meta && import.meta.env && import.meta.env.PROD
+    const url = isProd ? 'api/products.json' : 'http://localhost:3001/api/products'
+    fetch(url)
+      .then(r => r.json())
+      .then(data => setGroups(groupBySeries((data.laminate || []), '2 Laminate Floors')))
+      .catch(() => setGroups([]))
+  }, [])
+
   return (
     <section>
       <h2>Laminate Floors</h2>
-      <div className="grid">
-        {products.map(p => (
-          <div className="card" key={p.id}>
-            <img className="card-media" src={p.image} alt={p.name} />
-            <div className="card-body">
-              <h3 className="card-title">{p.name}</h3>
-              <p className="card-text">{p.desc}</p>
-            </div>
+      {groups.map((g) => (
+        <div key={g.name} style={{ marginTop: 24 }}>
+          <div className="section-title">{g.name}</div>
+          <div className="grid">
+            {g.items.map((p, i) => (
+              <div className="card" key={(p.image || '') + i}>
+                <img className="card-media" src={p.image} alt={p.name} />
+                <div className="card-body">
+                  <h3 className="card-title">{p.name}</h3>
+                  <p className="card-text">Resource image</p>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </section>
   )
 }

@@ -52,6 +52,9 @@ body {
   color: #0d3b66;
 }
 
+/* 新增：品牌容器用于 LOGO + 站点名 */
+.brand { display: flex; align-items: center; }
+
 .nav .links a {
   margin-left: 16px;
   color: #0d3b66;
@@ -118,6 +121,8 @@ button:focus-visible {
 
 .section { padding: 40px 0; }
 .section-title { margin: 0 0 16px; font-size: 24px; }
+/* 分组标题与模块间距微调 */
+.group-title { margin: 0 0 10px; font-size: 20px; color: #0d3b66; }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

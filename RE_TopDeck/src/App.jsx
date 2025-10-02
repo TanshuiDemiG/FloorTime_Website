@@ -7,6 +7,7 @@ import Hybrid from './pages/Hybrid.jsx'
 import Laminate from './pages/Laminate.jsx'
 import Engineered from './pages/Engineered.jsx'
 import Contact from './pages/Contact.jsx'
+import Documents from './pages/Documents.jsx'
 import './App.css'
 
 function usePageMeta() {
@@ -41,17 +42,23 @@ function usePageMeta() {
 
 function App() {
   usePageMeta()
+  const isProd = import.meta && import.meta.env && import.meta.env.PROD
+  const logoSrc = isProd ? 'files/LOGO.jpg' : 'http://localhost:3001/files/LOGO.jpg'
   return (
     <>
       <header className="site-header">
         <nav className="nav">
-          <Link className="logo" to="/">Topdeck Flooring (Replica)</Link>
+          <div className="brand">
+            <img src={logoSrc} alt="Topdeck Logo" style={{ height: 32, borderRadius: 4, marginRight: 8 }} />
+            <Link className="logo" to="/">Topdeck Flooring (Replica)</Link>
+          </div>
           <div className="links">
             <Link to="/">Home</Link>
             <Link to="/hybrid">Hybrid Floors</Link>
             <Link to="/laminate">Laminate Floors</Link>
             <Link to="/engineered">Engineered Floors</Link>
             <Link to="/contact">Contact</Link>
+            <Link to="/documents">Documents</Link>
           </div>
         </nav>
       </header>
@@ -62,6 +69,7 @@ function App() {
           <Route path="/laminate" element={<Laminate />} />
           <Route path="/engineered" element={<Engineered />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/documents" element={<Documents />} />
         </Routes>
       </main>
       <footer className="site-footer">
@@ -84,9 +92,9 @@ function App() {
             <p className="footer-text">Email: info@example.com</p>
             <p className="footer-text">Phone: 0000 000 000</p>
             <div className="footer-icons">
-              <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="facebook" /></a>
-              <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="instagram" /></a>
-              <a href="#" aria-label="LinkedIn"><img src="/icons/linkedin.svg" alt="linkedin" /></a>
+              <a href="#" aria-label="Facebook"><img src="icons/facebook.svg" alt="facebook" /></a>
+              <a href="#" aria-label="Instagram"><img src="icons/instagram.svg" alt="instagram" /></a>
+              <a href="#" aria-label="LinkedIn"><img src="icons/linkedin.svg" alt="linkedin" /></a>
             </div>
           </div>
         </div>
