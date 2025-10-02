@@ -4,8 +4,7 @@ export default function Documents() {
   const [docs, setDocs] = useState([])
   useEffect(() => {
     const isProd = import.meta && import.meta.env && import.meta.env.PROD
--   const endpoint = isProd ? 'api/docs.json' : 'http://localhost:3001/api/docs'
-+   const endpoint = 'api/docs.json'
+    const endpoint = 'api/docs.json'
     fetch(endpoint)
       .then(r => r.json())
       .then(setDocs)

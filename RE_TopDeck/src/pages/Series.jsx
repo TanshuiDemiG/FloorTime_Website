@@ -19,8 +19,7 @@ export default function Series({ categoryKey, categoryRootName, title }) {
 
   useEffect(() => {
     const isProd = import.meta && import.meta.env && import.meta.env.PROD
--   const url = isProd ? 'api/products.json' : 'http://localhost:3001/api/products'
-+   const url = 'api/products.json'
+    const url = 'api/products.json'
     fetch(url)
       .then(r => r.json())
       .then(data => {
