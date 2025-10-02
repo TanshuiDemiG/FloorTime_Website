@@ -1,0 +1,22 @@
+# Git LFS configuration for large binary assets under top-level RESOURCE
+# Images
+RESOURCE/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.png filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.gif filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.webp filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.svg filter=lfs diff=lfs merge=lfs -text
+# Documents
+RESOURCE/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.doc filter=lfs diff=lfs merge=lfs -text
+RESOURCE/**/*.docx filter=lfs diff=lfs merge=lfs -text
+# Lowercase fallback patterns (in case-insensitive matches listed by git lfs track)
+resource/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+resource/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+resource/**/*.png filter=lfs diff=lfs merge=lfs -text
+resource/**/*.gif filter=lfs diff=lfs merge=lfs -text
+resource/**/*.webp filter=lfs diff=lfs merge=lfs -text
+resource/**/*.svg filter=lfs diff=lfs merge=lfs -text
+resource/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+resource/**/*.doc filter=lfs diff=lfs merge=lfs -text
+resource/**/*.docx filter=lfs diff=lfs merge=lfs -text

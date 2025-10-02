@@ -105,7 +105,11 @@ function main() {
   ensureDir(PUBLIC_DIR)
   const ok = copyResource()
   if (!ok) {
-    console.warn('RESOURCE missing, skip static generation. Keep existing public/api/* and public/files/* intact.')
+    console.warn('RESOURCE missing, skip static generation locally.')
+    if (process.env.CI) {
+      console.error('RESOURCE missing on CI. Please commit the top-level RESOURCE folder to the repository to generate public files and APIs.')
+      process.exit(1)
+    }
     return
   }
   console.log('Copied RESOURCE -> public/files')
