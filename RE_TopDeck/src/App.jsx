@@ -9,6 +9,8 @@ import Engineered from './pages/Engineered.jsx'
 import Contact from './pages/Contact.jsx'
 import Documents from './pages/Documents.jsx'
 import './App.css'
+import Category from './pages/Category.jsx'
+import Series from './pages/Series.jsx'
 
 function usePageMeta() {
   const location = useLocation()
@@ -43,7 +45,7 @@ function usePageMeta() {
 function App() {
   usePageMeta()
   const isProd = import.meta && import.meta.env && import.meta.env.PROD
-  const logoSrc = isProd ? 'files/LOGO.jpg' : 'http://localhost:3001/files/LOGO.jpg'
+  const logoSrc = 'files/LOGO.jpg'
   return (
     <>
       <header className="site-header">
@@ -65,9 +67,18 @@ function App() {
       <main className="content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/hybrid" element={<Hybrid />} />
-          <Route path="/laminate" element={<Laminate />} />
-          <Route path="/engineered" element={<Engineered />} />
+
+          {/* 分类入口页：展示系列列表 */}
+          <Route path="/hybrid" element={<Category categoryKey="hybrid" categoryRootName="1 Hybrid Floors" title="Hybrid Floors" />} />
+          <Route path="/laminate" element={<Category categoryKey="laminate" categoryRootName="2 Laminate Floors" title="Laminate Floors" />} />
+          <Route path="/engineered" element={<Category categoryKey="engineered" categoryRootName="3 Engineered Floors" title="Engineered Floors" />} />
+
+          {/* 系列详情页：展示该系列所有图片 */}
+          <Route path="/hybrid/:series" element={<Series categoryKey="hybrid" categoryRootName="1 Hybrid Floors" title="Hybrid Floors" />} />
+          <Route path="/laminate/:series" element={<Series categoryKey="laminate" categoryRootName="2 Laminate Floors" title="Laminate Floors" />} />
+          <Route path="/engineered/:series" element={<Series categoryKey="engineered" categoryRootName="3 Engineered Floors" title="Engineered Floors" />} />
+
+          {/* 保留其他页 */}
           <Route path="/contact" element={<Contact />} />
           <Route path="/documents" element={<Documents />} />
         </Routes>
