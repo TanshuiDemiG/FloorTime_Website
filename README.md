@@ -87,6 +87,11 @@ npm run preview
 - 直接离线打开：在构建后将 `RE_TopDeck/dist` 整个文件夹拷贝到设备，使用浏览器打开 `dist/index.html`（支持 file://）。
 - 移动端：若浏览器限制本地文件访问，可使用简易本地 HTTP 服务器（Android 可用 Termux/静态服 务器 App，iOS 可用本地服务器 App），将 dist 作为站点根目录。
 
+## 线上访问地址示例
+- 使用 gh-pages（GitHub Actions）发布后，项目页访问地址：
+  - https://TanshuiDemiG.github.io/Website-FloorTime/
+- 若你启用自定义域名（CNAME），则以你的域名为准；否则上述地址即为默认访问路径。
+
 ## 七、在线部署（GitHub Pages）
 两种推荐方案，任选其一：
 - 方案 A：docs 目录
