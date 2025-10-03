@@ -42,11 +42,11 @@ export default function Category({ categoryKey, categoryRootName, title }) {
       <h2>{title}</h2>
       {groups.map((g) => (
         <div key={g.name} style={{ marginTop: 24 }}>
-          <div className="section-title">{g.name}</div>
+          {/* 移除顶部的小标题，仅保留缩略图卡片 */}
           <div className="grid">
             {/* 使用每个系列中的第一张图片作为封面 */}
             {g.items.length > 0 && (
-              <div className="card" key={g.name}>
+              <div className="card card-full" key={g.name}>
                 <img className="card-media" src={g.items[0].image} alt={g.name} />
                 <div className="card-body">
                   <h3 className="card-title">{g.name}</h3>
