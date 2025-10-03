@@ -45,7 +45,8 @@ function usePageMeta() {
 function App() {
   usePageMeta()
   const isProd = import.meta && import.meta.env && import.meta.env.PROD
-  const logoSrc = '/files/LOGO.jpg'
+  const BASE_URL = (import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'
+  const logoSrc = `${BASE_URL}files/LOGO.jpg`
   return (
     <>
       <header className="site-header">
@@ -103,9 +104,9 @@ function App() {
             <p className="footer-text">Email: info@example.com</p>
             <p className="footer-text">Phone: 0000 000 000</p>
             <div className="footer-icons">
-              <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="facebook" /></a>
-              <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="instagram" /></a>
-              <a href="#" aria-label="LinkedIn"><img src="/icons/linkedin.svg" alt="linkedin" /></a>
+              <a href="#" aria-label="Facebook"><img src={`${BASE_URL}icons/facebook.svg`} alt="facebook" /></a>
+              <a href="#" aria-label="Instagram"><img src={`${BASE_URL}icons/instagram.svg`} alt="instagram" /></a>
+              <a href="#" aria-label="LinkedIn"><img src={`${BASE_URL}icons/linkedin.svg`} alt="linkedin" /></a>
             </div>
           </div>
         </div>

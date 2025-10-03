@@ -60,7 +60,9 @@ function groupVariants(items) {
 function ensureAbs(url) {
   if (!url) return ''
   if (/^(?:https?:)?\/\//.test(url)) return url
-  return url.startsWith('/') ? url : '/' + url.replace(/^\/+/, '')
+  const BASE_URL = (import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'
+  const cleaned = String(url).replace(/^\/+/, '')
+  return `${BASE_URL}${cleaned}`
 }
 
 export default function Series({ categoryKey, categoryRootName, title }) {
@@ -74,7 +76,7 @@ export default function Series({ categoryKey, categoryRootName, title }) {
   const [blurPx] = useState(20) // 默认模糊固定为 20px
 
   useEffect(() => {
-    const url = '/api/products.json'
+    const url = `${(import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'}api/products.json`
     fetch(url)
       .then(r => r.json())
       .then(data => {

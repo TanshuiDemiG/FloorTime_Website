@@ -5,7 +5,9 @@ import SectionTitle from '../components/SectionTitle'
 function ensureAbs(url) {
   if (!url) return ''
   if (/^(?:https?:)?\/\//.test(url)) return url
-  return url.startsWith('/') ? url : '/' + url.replace(/^\/+/, '')
+  const BASE_URL = (import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'
+  const cleaned = String(url).replace(/^\/+/, '')
+  return `${BASE_URL}${cleaned}`
 }
 
 export default function Home() {
@@ -16,7 +18,7 @@ export default function Home() {
         <h1>Quality Floorboards</h1>
         <p>Australia's leading importer and supplier.</p>
         <div style={{ marginTop: 24 }}>
-          <a href={ensureAbs('/contact')} className="btn">Get in touch</a>
+          <Link to="/contact" className="btn">Get in touch</Link>
         </div>
       </section>
 
@@ -61,7 +63,7 @@ export default function Home() {
           <h3 className="cta-title">Ready to start your project?</h3>
           <p>Contact us for quotes, availability, and technical documents.</p>
           <div style={{ marginTop: 12 }}>
-            <a className="btn" href={ensureAbs('/contact')}>Contact us</a>
+            <Link className="btn" to="/contact">Contact us</Link>
           </div>
         </div>
       </section>

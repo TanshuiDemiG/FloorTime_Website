@@ -4,7 +4,8 @@ export default function Documents() {
   const [docs, setDocs] = useState([])
   useEffect(() => {
     const isProd = import.meta && import.meta.env && import.meta.env.PROD
-    const endpoint = '/api/docs.json'
+    const BASE_URL = (import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'
+    const endpoint = `${BASE_URL}api/docs.json`
     fetch(endpoint)
       .then(r => r.json())
       .then(setDocs)
@@ -12,10 +13,12 @@ export default function Documents() {
   }, [])
 
   // 统一根路径解析
-  const ensureAbs = (url) => {
+  function ensureAbs(url) {
     if (!url) return ''
     if (/^(?:https?:)?\/\//.test(url)) return url
-    return url.startsWith('/') ? url : '/' + url.replace(/^\/+/, '')
+    const BASE_URL = (import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'
+    const cleaned = String(url).replace(/^\/+/, '')
+    return `${BASE_URL}${cleaned}`
   }
 
   return (

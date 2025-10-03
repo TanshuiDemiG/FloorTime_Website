@@ -26,15 +26,16 @@ function groupBySeries(list, categoryRootName) {
 function ensureAbs(url) {
   if (!url) return ''
   if (/^(?:https?:)?\/\//.test(url)) return url
-  return url.startsWith('/') ? url : '/' + url.replace(/^\/+/, '')
+  const BASE_URL = (import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'
+  const cleaned = String(url).replace(/^\/+/, '')
+  return `${BASE_URL}${cleaned}`
 }
 
 export default function Hybrid() {
   const [groups, setGroups] = useState([])
   useEffect(() => {
     const isProd = import.meta && import.meta.env && import.meta.env.PROD
-    const url = '/api/products.json'
-    fetch(url)
+    fetch(`${(import.meta && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/'}api/products.json`)
       .then(r => r.json())
       .then(data => setGroups(groupBySeries((data.hybrid || []), '1 Hybrid Floors')))
       .catch(() => setGroups([]))
