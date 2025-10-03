@@ -185,6 +185,15 @@ button:focus-visible {
   position: relative;
   padding: 16px;
 }
+/* 让系列页横向撑满视口宽度（突破 .content 的 max-width 居中约束）*/
+.content .series-page {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  width: 100vw;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
 .series-bg-wrap {
   position: fixed;
   inset: 0;
@@ -230,9 +239,11 @@ button:focus-visible {
 /* Variant tabs */
 .series-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
   margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .series-tab {
   display: inline-flex;
@@ -245,6 +256,7 @@ button:focus-visible {
   backdrop-filter: saturate(120%);
   cursor: pointer;
   transition: all .2s ease;
+  flex: 0 0 auto;
 }
 .series-tab:hover { box-shadow: 0 6px 22px rgba(17, 38, 146, 0.08); transform: translateY(-2px); }
 .series-tab.active { border-color: rgba(0,0,0,0.18); background: rgba(255,255,255,0.85); }
@@ -275,11 +287,14 @@ button:focus-visible {
 
 /* Thumbnails */
 .series-thumbs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  display: flex;
   gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  grid-column: 1 / -1; /* 让缩略图行跨越整个 viewer 的三列，避免被 40px 列压缩 */
+  width: 100%;
 }
-.thumb { border: 2px solid transparent; padding: 2px; border-radius: 8px; background: rgba(255,255,255,0.7); cursor: pointer; transition: all .2s; }
+.thumb { border: 2px solid transparent; padding: 2px; border-radius: 8px; background: rgba(255,255,255,0.7); cursor: pointer; transition: all .2s; width: 80px; flex: 0 0 auto; }
 .thumb:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(17, 38, 146, 0.08); }
 .thumb.active { border-color: #5b8def; background: rgba(255,255,255,0.9); }
 .thumb img { width: 100%; height: 72px; object-fit: cover; border-radius: 6px; }

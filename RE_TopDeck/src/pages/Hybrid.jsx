@@ -22,11 +22,18 @@ function groupBySeries(list, categoryRootName) {
   return Array.from(map.entries()).map(([name, items]) => ({ name, items }))
 }
 
+// 统一根路径解析，避免相对路径在嵌套路由下 404
+function ensureAbs(url) {
+  if (!url) return ''
+  if (/^(?:https?:)?\/\//.test(url)) return url
+  return url.startsWith('/') ? url : '/' + url.replace(/^\/+/, '')
+}
+
 export default function Hybrid() {
   const [groups, setGroups] = useState([])
   useEffect(() => {
     const isProd = import.meta && import.meta.env && import.meta.env.PROD
-    const url = 'api/products.json'
+    const url = '/api/products.json'
     fetch(url)
       .then(r => r.json())
       .then(data => setGroups(groupBySeries((data.hybrid || []), '1 Hybrid Floors')))
@@ -42,7 +49,7 @@ export default function Hybrid() {
           <div className="grid">
             {g.items.map((p, i) => (
               <div className="card" key={(p.image || '') + i}>
-                <img className="card-media" src={p.image} alt={p.name} />
+                <img className="card-media" src={ensureAbs(p.image)} alt={p.name} />
                 <div className="card-body">
                   <h3 className="card-title">{p.name}</h3>
                   <p className="card-text">Resource image</p>

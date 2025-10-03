@@ -17,11 +17,11 @@ function usePageMeta() {
   useEffect(() => {
     const route = location.pathname
     const titleMap = {
-      '/': 'Topdeck Flooring – Replica Home',
-      '/hybrid': 'Hybrid Floors – Replica',
-      '/laminate': 'Laminate Floors – Replica',
-      '/engineered': 'Engineered Floors – Replica',
-      '/contact': 'Contact – Replica',
+      '/': 'FloorTime – Home',
+      '/hybrid': 'Hybrid Floors – FloorTime',
+      '/laminate': 'Laminate Floors – FloorTime',
+      '/engineered': 'Engineered Floors – FloorTime',
+      '/contact': 'Contact – FloorTime',
     }
     const descMap = {
       '/': 'Replica site homepage with categories and brand showcase.',
@@ -30,7 +30,7 @@ function usePageMeta() {
       '/engineered': 'Explore engineered floors (placeholder products).',
       '/contact': 'Get in touch for quotes and availability.',
     }
-    document.title = titleMap[route] || 'Topdeck Flooring – Replica'
+    document.title = titleMap[route] || 'FloorTime'
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) metaDesc.setAttribute('content', descMap[route] || '')
     else {
@@ -45,14 +45,14 @@ function usePageMeta() {
 function App() {
   usePageMeta()
   const isProd = import.meta && import.meta.env && import.meta.env.PROD
-  const logoSrc = 'files/LOGO.jpg'
+  const logoSrc = '/files/LOGO.jpg'
   return (
     <>
       <header className="site-header">
         <nav className="nav">
           <div className="brand">
-            <img src={logoSrc} alt="Topdeck Logo" style={{ height: 32, borderRadius: 4, marginRight: 8 }} />
-            <Link className="logo" to="/">Topdeck Flooring (Replica)</Link>
+            <img src={logoSrc} alt="FloorTime Logo" style={{ height: 32, borderRadius: 4, marginRight: 8 }} />
+            <Link className="logo" to="/">FloorTime</Link>
           </div>
           <div className="links">
             <Link to="/">Home</Link>
@@ -103,13 +103,13 @@ function App() {
             <p className="footer-text">Email: info@example.com</p>
             <p className="footer-text">Phone: 0000 000 000</p>
             <div className="footer-icons">
-              <a href="#" aria-label="Facebook"><img src="icons/facebook.svg" alt="facebook" /></a>
-              <a href="#" aria-label="Instagram"><img src="icons/instagram.svg" alt="instagram" /></a>
-              <a href="#" aria-label="LinkedIn"><img src="icons/linkedin.svg" alt="linkedin" /></a>
+              <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="facebook" /></a>
+              <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="instagram" /></a>
+              <a href="#" aria-label="LinkedIn"><img src="/icons/linkedin.svg" alt="linkedin" /></a>
             </div>
           </div>
         </div>
-        <div style={{ marginTop: 12, color: '#999' }}>© Topdeck Flooring Replica</div>
+        <div style={{ marginTop: 12, color: '#999' }}>© FloorTime</div>
       </footer>
     </>
   )
