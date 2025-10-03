@@ -1,0 +1,16 @@
+# Netlify configuration for FloorTime replica site
+# Build from subdirectory RE_TopDeck and publish dist
+
+[build]
+  base = "RE_TopDeck"
+  command = "git lfs install && git lfs pull && npm ci --no-audit && npm run build"
+  publish = "dist"
+
+  [build.environment]
+    NODE_VERSION = "20"
+
+# SPA fallback (works even if later you switch to BrowserRouter)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

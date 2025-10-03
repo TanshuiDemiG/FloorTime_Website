@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="160" height="40" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FloorTime Logo">
+  <title>FloorTime</title>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D47A1"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2E7D32"/>
+      <stop offset="100%" stop-color="#43A047"/>
+    </linearGradient>
+  </defs>
+  <!-- Simple wordmark: "Floor" + "Time" two-tone -->
+  <g fill="none" fill-rule="evenodd">
+    <text x="0" y="28" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="url(#g1)">Floor</text>
+    <text x="76" y="28" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="url(#g2)">Time</text>
+    <!-- Accent underline -->
+    <rect x="0" y="32" width="70" height="3" rx="1.5" fill="url(#g1)"/>
+    <rect x="76" y="32" width="62" height="3" rx="1.5" fill="url(#g2)"/>
+  </g>
+</svg>
